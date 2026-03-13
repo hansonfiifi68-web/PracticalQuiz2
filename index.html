@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Frame Beautiful Scene | Table, Chairs, Tins & Cups</title>
+    <!-- Import A-Frame from CDN -->
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    
+    <style>
+      body { margin: 0; overflow: hidden; font-family: 'Arial', sans-serif; }
+      /* optional simple instruction overlay */
+      .info { position: absolute; bottom: 20px; left: 20px; color: #eee; background: rgba(0,0,0,0.5); padding: 5px 15px; border-radius: 20px; pointer-events: none; font-size: 14px; }
+    </style>
+</head>
+<body>
+    <div class="info">✨ A beautiful still life | Table with MiLo, Milk, Cups & more ✨</div>
+
+    <a-scene background="color: #87CEEB" fog="type: exponential; color: #d4f1f9; density: 0.02">
+        
+        <!-- ===== LIGHTS ===== -->
+        <!-- Ambient soft light -->
+        <a-light type="ambient" color="#f5e6d3" intensity="0.7"></a-light>
+        
+        <!-- Main directional light (simulating sun from window) -->
+        <a-light type="directional" color="#fff9e6" intensity="1.2" position="5 10 7" castshadow="true" shadow-mapSize-width="2048" shadow-mapSize-height="2048"></a-light>
+        
+        <!-- Fill light from opposite side for softness -->
+        <a-light type="directional" color="#cce0ff" intensity="0.5" position="-5 3 5"></a-light>
+        
+        <!-- Point light near table to highlight objects -->
+        <a-light type="point" intensity="0.8" color="#ffeedd" position="0 5 3"></a-light>
+
+        <!-- ===== ENVIRONMENT / DECOR ===== -->
+        <!-- Ground plane with subtle texture (using grid helps perception of space) -->
+        <a-entity geometry="primitive: plane; width: 30; height: 30" rotation="-90 0 0" position="0 0 0" material="src: https://cdn.aframe.io/geometry-primitives/floor/floor.jpg; repeat: 10 10; roughness: 0.8; metalness: 0.1; color: #d3c6b2"></a-entity>
+        
+        <!-- Soft edge around scene using a large ring as subtle vignette (visual interest) -->
+        <a-ring radius-outer="20" radius-inner="19.5" rotation="-90 0 0" position="0 0.01 0" color="#7a6b5a" opacity="0.2" material="side: double"></a-ring>
+        
+        <!-- Background trees / garden vibe using simple cylinders and spheres (far away, blurred via fog) -->
+        <a-entity position="-10 0 -15">
+            <a-cylinder color="#2e6b2e" radius="1.2" height="4" position="0 2 0"></a-cylinder>
+            <a-sphere color="#3f9b3f" radius="2.2" position="0 4.5 0.5"></a-sphere>
+        </a-entity>
+        <a-entity position="12 0 -20">
+            <a-cylinder color="#3d5e3d" radius="1.5" height="5" position="0 2.5 0"></a-cylinder>
+            <a-sphere color="#5cb85c" radius="2.5" position="0 5.5 1"></a-sphere>
+        </a-entity>
+        
+        <!-- Fluffy clouds (low poly style) -->
+        <a-entity position="-8 12 -18">
+            <a-sphere color="#f0f8ff" radius="2.5" position="0 0 0" opacity="0.8"></a-sphere>
+            <a-sphere color="#f0f8ff" radius="2" position="2.5 0.5 1" opacity="0.8"></a-sphere>
+            <a-sphere color="#f0f8ff" radius="2.2" position="-2 0.8 -1" opacity="0.8"></a-sphere>
+        </a-entity>
+        <a-entity position="10 10 -25">
+            <a-sphere color="#f8faff" radius="2" position="0 0 0" opacity="0.7"></a-sphere>
+            <a-sphere color="#f8faff" radius="1.8" position="1.8 -0.2 1.2" opacity="0.7"></a-sphere>
+            <a-sphere color="#f8faff" radius="2.2" position="-1.5 0.5 -0.8" opacity="0.7"></a-sphere>
+        </a-entity>
+
+        <!-- ===== MAIN SCENE: TABLE, CHAIRS, OBJECTS ===== -->
+        <a-entity position="0 0 0">
+
+            <!-- Table (wooden style) with beveled edges via cylinder base + top -->
+            <a-entity position="0 1.5 -2">
+                <!-- Table top (main) -->
+                <a-box width="4.2" height="0.2" depth="2.8" color="#b48c5c" material="roughness: 0.7; metalness: 0.1" position="0 0.1 0" shadow></a-box>
+                <!-- Decorative edge trim (thin planks) -->
+                <a-box width="4.25" height="0.05" depth="2.85" color="#8b5a2b" position="0 0.2 0" material="roughness: 0.8"></a-box>
+                <!-- Table legs (4) -->
+                <a-cylinder radius="0.2" height="1.4" color="#8b5a2b" position="-1.8 -0.6 -1.2" shadow></a-cylinder>
+                <a-cylinder radius="0.2" height="1.4" color="#8b5a2b" position="1.8 -0.6 -1.2" shadow></a-cylinder>
+                <a-cylinder radius="0.2" height="1.4" color="#8b5a2b" position="-1.8 -0.6 1.2" shadow></a-cylinder>
+                <a-cylinder radius="0.2" height="1.4" color="#8b5a2b" position="1.8 -0.6 1.2" shadow></a-cylinder>
+                <!-- Lower stretcher for style -->
+                <a-box width="3.5" height="0.1" depth="1.8" color="#a87548" position="0 -0.5 0" material="roughness: 0.9"></a-box>
+            </a-entity>
+
+            <!-- CHAIR 1 (left side, slightly angled) -->
+            <a-entity position="-2.4 0.5 -1.2" rotation="0 15 0">
+                <!-- Seat -->
+                <a-box width="1.2" height="0.15" depth="1.2" color="#b88a5e" position="0 0.25 0" material="roughness: 0.8" shadow></a-box>
+                <!-- Backrest -->
+                <a-box width="1.2" height="1.0" depth="0.15" color="#b88a5e" position="0 0.8 -0.55" material="roughness: 0.8" shadow></a-box>
+                <!-- Legs front -->
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="-0.45 -0.2 0.45" shadow></a-cylinder>
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="0.45 -0.2 0.45" shadow></a-cylinder>
+                <!-- Legs back -->
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="-0.45 -0.2 -0.45" shadow></a-cylinder>
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="0.45 -0.2 -0.45" shadow></a-cylinder>
+                <!-- Arm/rest decoration (optional) -->
+                <a-box width="1.25" height="0.1" depth="0.3" color="#9f6e42" position="0 0.65 0.45" material="roughness: 0.7"></a-box>
+            </a-entity>
+
+            <!-- CHAIR 2 (right side, slightly angled opposite) -->
+            <a-entity position="2.4 0.5 -2.8" rotation="0 -15 0">
+                <a-box width="1.2" height="0.15" depth="1.2" color="#b88a5e" position="0 0.25 0" material="roughness: 0.8" shadow></a-box>
+                <a-box width="1.2" height="1.0" depth="0.15" color="#b88a5e" position="0 0.8 -0.55" material="roughness: 0.8" shadow></a-box>
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="-0.45 -0.2 0.45" shadow></a-cylinder>
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="0.45 -0.2 0.45" shadow></a-cylinder>
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="-0.45 -0.2 -0.45" shadow></a-cylinder>
+                <a-cylinder radius="0.1" height="0.8" color="#6b4f32" position="0.45 -0.2 -0.45" shadow></a-cylinder>
+                <a-box width="1.25" height="0.1" depth="0.3" color="#9f6e42" position="0 0.65 0.45"></a-box>
+            </a-entity>
+
+            <!-- ===== OBJECTS ON TABLE ===== -->
+            <a-entity position="0 1.8 -2">  <!-- Group relative to table top surface -->
+
+                <!-- MiLo Tin (red with label) - left side -->
+                <a-cylinder radius="0.4" height="0.9" color="#cc5500" material="roughness: 0.4; metalness: 0.2" position="-1.2 0.45 0.3" shadow>
+                    <a-cylinder radius="0.41" height="0.1" color="#ffd700" position="0 0.4 0" material="emissive: #442200"></a-cylinder> <!-- gold rim -->
+                    <a-torus radius="0.41" radius-tubular="0.03" color="#e6b800" rotation="90 0 0" position="0 0.45 0"></a-torus> <!-- rim edge -->
+                    <a-text value="MiLo" color="#ffffff" align="center" width="2" position="0 0.25 0.45" rotation="0 0 0" scale="0.8 0.8 0.8"></a-text>
+                </a-cylinder>
+
+                <!-- Milk Tin (blue & white) - right side -->
+                <a-cylinder radius="0.38" height="1.0" color="#2a6f8f" material="roughness: 0.3; metalness: 0.1" position="1.2 0.5 -0.2" shadow>
+                    <a-cylinder radius="0.39" height="0.15" color="#d3d3d3" position="0 0.45 0"></a-cylinder> <!-- lid -->
+                    <a-text value="MILK" color="#f0f0f0" align="center" width="2" position="0 0.2 -0.45" rotation="0 0 0" scale="0.7 0.7 0.7"></a-text>
+                    <!-- label band -->
+                    <a-ring radius-inner="0.38" radius-outer="0.43" color="#add8e6" position="0 0.05 0" rotation="90 0 0" scale="1 1 0.2"></a-ring>
+                </a-cylinder>
+
+                <!-- CUP 1 (ceramic style, left of center) -->
+                <a-cylinder radius="0.35" height="0.5" color="#f5f0e6" material="roughness: 0.6" position="-0.2 0.25 0.7" shadow>
+                    <a-torus radius="0.36" radius-tubular="0.03" color="#b5947c" rotation="90 0 0" position="0 0.25 0"></a-torus> <!-- rim -->
+                    <a-cylinder radius="0.2" height="0.05" color="#b5947c" position="0 0.02 0.25" rotation="0 0 30"></a-cylinder> <!-- handle (simulated) but better: use torus half? simpler: small arc later -->
+                </a-cylinder>
+                <!-- Handle for cup 1 (using a torus-knot? but let's do a simple bent cylinder: two small cylinders) -->
+                <a-cylinder radius="0.06" height="0.3" color="#b5947c" position="0.18 0.3 0.95" rotation="0 0 30" shadow></a-cylinder>
+                <a-cylinder radius="0.06" height="0.3" color="#b5947c" position="-0.1 0.45 0.9" rotation="20 0 -10" shadow></a-cylinder>
+
+                <!-- CUP 2 (matching, right of center) with different color accent -->
+                <a-cylinder radius="0.35" height="0.5" color="#e8ddd2" material="roughness: 0.5" position="0.7 0.25 -0.5" shadow>
+                    <a-torus radius="0.36" radius-tubular="0.03" color="#a5785a" rotation="90 0 0" position="0 0.25 0"></a-torus>
+                </a-cylinder>
+                <!-- Handle for cup 2 -->
+                <a-cylinder radius="0.06" height="0.3" color="#a5785a" position="1.0 0.35 -0.45" rotation="10 0 20" shadow></a-cylinder>
+                <a-cylinder radius="0.06" height="0.3" color="#a5785a" position="0.8 0.5 -0.65" rotation="-15 0 30" shadow></a-cylinder>
+
+                <!-- Additional beautification: a small fruit bowl with apples/oranges -->
+                <a-entity position="-0.1 0.45 -0.8">
+                    <a-sphere radius="0.3" color="#d4a373" material="roughness: 0.3" scale="1 0.3 1"></a-sphere> <!-- bowl base -->
+                    <a-torus radius="0.35" radius-tubular="0.05" color="#b5835a" rotation="90 0 0" position="0 0.15 0"></a-torus>
+                    <!-- fruits -->
+                    <a-sphere radius="0.2" color="#e63946" position="0.2 0.25 0.1"></a-sphere> <!-- apple red -->
+                    <a-sphere radius="0.18" color="#f4a261" position="-0.15 0.3 -0.1"></a-sphere> <!-- orange -->
+                    <a-sphere radius="0.15" color="#f1c40f" position="0.25 0.15 -0.25"></a-sphere> <!-- lemon? -->
+                </a-entity>
+
+                <!-- A small open book for cozy feel -->
+                <a-box width="0.8" height="0.1" depth="0.6" color="#faf0e6" position="-0.9 0.15 -0.9" rotation="0 10 0" shadow></a-box>
+                <a-box width="0.75" height="0.05" depth="0.55" color="#d4c4a8" position="-0.88 0.2 -0.88" rotation="0 10 0"></a-box>
+                <!-- pages lines -->
+                <a-box width="0.65" height="0.02" depth="0.05" color="#b0a090" position="-1.0 0.22 -0.75" rotation="0 10 0"></a-box>
+                <a-box width="0.65" height="0.02" depth="0.05" color="#b0a090" position="-0.95 0.22 -0.95" rotation="0 10 0"></a-box>
+                
+                <!-- A delicate flower vase (small) -->
+                <a-cylinder radius="0.15" height="0.5" color="#a5c9ca" position="1.3 0.25 0.8" shadow>
+                    <a-sphere radius="0.2" color="#f9c74f" position="0 0.35 0.1"></a-sphere> <!-- flower center -->
+                    <a-cone radius-bottom="0.1" radius-top="0.01" height="0.4" color="#577590" position="0.15 0.45 -0.05" rotation="0 0 30"></a-cone> <!-- petal-ish -->
+                    <a-cone radius-bottom="0.1" radius-top="0.01" height="0.4" color="#577590" position="-0.1 0.45 0.1" rotation="0 0 -20"></a-cone>
+                </a-cylinder>
+            </a-entity>
+
+            <!-- A small rug under the table (to beautify floor) -->
+            <a-ring radius-outer="2.5" radius-inner="0" rotation="-90 0 0" position="0 0.02 -2" color="#c7a984" material="side: double; roughness: 0.9; color: #b38b6d; emissive: #332211; emissiveIntensity: 0.1" opacity="0.9"></a-ring>
+            <a-ring radius-outer="2.2" radius-inner="0" rotation="-90 0 0" position="0 0.03 -2" color="#e2cfb3" opacity="0.6"></a-ring>
+        </a-entity>
+
+        <!-- ===== WARM WALL / BACKGROUND STRUCTURE ===== -->
+        <a-box width="20" height="8" depth="1" color="#dbcbb8" position="0 4 -12" material="roughness: 0.8; emissive: #221100; emissiveIntensity: 0.1"></a-box>
+        <!-- window frame on back wall -->
+        <a-box width="5" height="4" depth="0.5" color="#b3a187" position="-3 5 -11.5"></a-box>
+        <a-box width="4.2" height="3.2" depth="0.2" color="#d9d0c0" position="-3 5 -11.2"></a-box>
+        <!-- painting on wall -->
+        <a-box width="2.5" height="1.8" depth="0.2" color="#ab8e6a" position="4 5.5 -11.4"></a-box>
+        <a-box width="2.2" height="1.5" depth="0.1" color="#c9b9a8" position="4 5.5 -11.2"></a-box>
+        <a-text value="☀️" color="#f7d44a" position="4 5.6 -11.1" scale="1.5 1.5 1.5"></a-text>
+
+        <!-- ===== CAMERA ===== (positioned for best view) -->
+        <a-camera position="0 2.5 5" rotation="0 0 0" look-controls wasd-controls="enabled: false">
+            <!-- No movement controls, just a fixed beautiful view -->
+        </a-camera>
+    </a-scene>
+</body>
+</html>
